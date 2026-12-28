@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хімія, 7 клас | Навчальне дослідження № 4</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --surface: #ffffff;
+      --primary: #0f3d66;
+      --primary-light: #1e5f99;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --sky: #e0f2fe;
+      --sky-border: #bae6fd;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 61, 102, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f4f1 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .no-copy {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Верхня панель */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 61, 102, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 61, 102, 0.2);
+      backdrop-filter: blur(8px);
+    }
+    .topbar.active { display: flex; }
+
+    .brand { font-weight: 700; font-size: 1.02rem; }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: #0b2945;
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: "Courier New", monospace;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .timer-pill.low { border-color: #f87171; color: #fecaca; animation: pulse 1s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    .violation-pill {
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid #fca5a5;
+      color: #fee2e2;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-light); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover:not(:disabled) { background: var(--sky); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .container { max-width: 1080px; margin: 24px auto; padding: 0 16px 48px; }
+
+    /* Стартова картка */
+    .start-card {
+      max-width: 580px;
+      margin: 40px auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sky-border);
+      text-align: center;
+    }
+    .start-icon { font-size: 3.2rem; margin-bottom: 10px; }
+    .start-card h1 { color: var(--primary); font-size: 1.65rem; margin-bottom: 8px; }
+    .start-subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.96rem; }
+
+    .info-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .chip { background: var(--sky); color: var(--primary); padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; }
+
+    .form-group { text-align: left; margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; color: var(--primary); margin-bottom: 6px; font-size: 0.94rem; }
+    .form-group input, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group input:focus, textarea:focus { border-color: var(--accent); }
+
+    .rules-box {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      text-align: left;
+      margin: 16px 0 20px;
+    }
+
+    /* Навігація */
+    .stage-nav {
+      display: none;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      gap: 8px;
+      overflow-x: auto;
+      border: 1px solid var(--sky-border);
+    }
+    .stage-nav.active { display: flex; }
+
+    .stage-tab {
+      flex: 1;
+      min-width: 130px;
+      background: #f8fafc;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 8px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .stage-tab strong { display: block; color: var(--primary); font-size: 0.86rem; }
+    .stage-tab.current { background: var(--sky); border-color: var(--primary-light); color: var(--primary); }
+    .stage-tab.done { background: var(--accent-soft); border-color: var(--accent); color: #065f46; }
+
+    .progress-wrap { display: none; margin-bottom: 18px; }
+    .progress-wrap.active { display: block; }
+    .progress-bar-bg { height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 16.6%; background: linear-gradient(90deg, var(--primary-light), var(--accent)); transition: width 0.35s; }
+
+    /* Картки секцій */
+    .section-card {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sky-border);
+    }
+    .section-card.active { display: block; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--sky);
+    }
+    .section-header h2 { color: var(--primary); font-size: 1.4rem; }
+    .time-badge { background: var(--sky); color: var(--primary); padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+
+    /* Етап 1: Інструктаж з безпеки */
+    .safety-list { display: grid; gap: 10px; margin: 16px 0; }
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .safety-item.checked { background: var(--accent-soft); border-color: var(--accent); }
+    .safety-item input { width: 20px; height: 20px; margin-top: 2px; cursor: pointer; }
+
+    /* Етап 2: Теорія */
+    .theory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .theory-card {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .theory-card.accent { border-left-color: var(--accent); background: var(--accent-soft); }
+    .theory-card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.05rem; }
+
+    /* Етап 3: Віртуальна лабораторія */
+    .lab-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 800px) { .lab-layout { grid-template-columns: 1fr; } }
+
+    .lab-panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .substance-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .sub-btn {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--border);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .sub-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .lab-stage {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+      border: 2px solid var(--sky-border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sample-visual { font-size: 3.2rem; margin-bottom: 6px; transition: transform 0.25s; }
+    .sample-name { font-weight: 700; color: var(--primary); font-size: 1.15rem; }
+    .lab-result-msg {
+      margin-top: 10px;
+      background: #fff;
+      border: 1px solid var(--sky-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.93rem;
+      color: var(--primary);
+      width: 100%;
+    }
+    .tool-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: center; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Етап 4: Вправи */
+    .exercise-block { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .exercise-block h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.08rem; }
+    .match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .match-row select { padding: 8px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .feedback { margin-top: 8px; font-weight: 600; font-size: 0.92rem; }
+    .feedback.ok { color: var(--accent); }
+    .feedback.err { color: var(--danger); }
+
+    /* Етап 5: Тест */
+    .test-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--sky);
+      border: 1px solid var(--sky-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .q-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 12px; }
+    .q-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .q-review { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; }
+    .q-review.correct { background: #dcfce7; color: #166534; }
+    .q-review.wrong { background: #fee2e2; color: #991b1b; }
+
+    /* Етап 6: Рефлексія та протокол */
+    .traffic-light { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+    .light-btn { flex: 1; min-width: 170px; padding: 16px; border-radius: 14px; border: 3px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .light-btn.green { background: #dcfce7; color: #166534; }
+    .light-btn.yellow { background: #fef9c3; color: #854d0e; }
+    .light-btn.red { background: #fee2e2; color: #991b1b; }
+    .light-btn.selected { border-color: var(--primary); box-shadow: var(--shadow); }
+
+    .report-box { background: #f8fafc; border: 2px solid var(--primary); border-radius: 14px; padding: 22px; margin-top: 18px; }
+    .report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 14px 0; }
+    .report-stat { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .report-stat span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .report-stat strong { font-size: 1.1rem; color: var(--primary); }
+    .grade-circle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 1.75rem; font-weight: 800; margin: 8px 0;
+    }
+
+    .section-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    /* Модальне вікно */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box { background: #fff; max-width: 440px; width: 100%; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
+    .modal-box h3 { color: var(--danger); margin-bottom: 10px; }
+
+    @media print {
+      .topbar, .stage-nav, .progress-wrap, .no-print, .section-footer { display: none !important; }
+      body { background: #fff; }
+      .section-card { display: none !important; }
+      #stage-6 { display: block !important; box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхня закріплена панель -->
+  <header class="topbar" id="topbar">
+    <div class="brand">🔬 Хімія, 7 клас | Дослідження № 4</div>
+    <div class="student-badge">
+      👤 <span id="displayStudentName">—</span> | <span id="displayStudentClass">—</span>
+    </div>
+    <div class="timer-controls">
+      <div class="violation-pill">⚠️ Порушень: <span id="violationCount">0</span></div>
+      <div class="timer-pill" id="lessonTimer">45:00</div>
+      <button class="btn-ghost" id="pauseBtn" onclick="togglePause()">⏸ Пауза</button>
+      <button class="btn-ghost" onclick="finishLessonEarly()">📋 Завершити і показати результат</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ЕКРАН 0: ОБОВ'ЯЗКОВА РЕЄСТРАЦІЯ -->
+    <section class="start-card" id="startScreen">
+      <div class="start-icon">🧪</div>
+      <h1>Навчальне дослідження № 4<br>«Визначення фізичних властивостей речовин»</h1>
+      <p class="start-subtitle">Хімія, 7 клас НУШ (підручник О. В. Григоровича)</p>
+
+      <div class="info-chips">
+        <span class="chip">⏱ 45 хвилин</span>
+        <span class="chip">🦺 Інструктаж із безпеки</span>
+        <span class="chip">🔬 6 зразків</span>
+        <span class="chip">📝 Тест на 12 балів</span>
+      </div>
+
+      <div class="form-group">
+        <label for="studentName">Прізвище та ім’я учня *</label>
+        <input type="text" id="studentName" placeholder="Наприклад: Мельник Софія" autocomplete="off" oninput="validateStartForm()">
+      </div>
+
+      <div class="form-group">
+        <label for="studentClass">Клас *</label>
+        <input type="text" id="studentClass" placeholder="Наприклад: 7-Б" autocomplete="off" oninput="validateStartForm()">
+      </div>
+
+      <div class="rules-box">
+        <strong>Академічна доброчесність:</strong>
+        Після натискання кнопки «Почати дослідження» ваші дані фіксуються у звіті й не можуть бути змінені. Під час практичних завдань і тесту діє заборона копіювання тексту та фіксація перемикань вкладок.
+      </div>
+
+      <button class="btn-accent" id="startBtn" style="width: 100%; padding: 14px; font-size: 1.05rem;" disabled onclick="startLesson()">
+        🚀 Почати дослідження
+      </button>
+    </section>
+
+    <!-- Навігація етапів -->
+    <nav class="stage-nav" id="stageNav">
+      <button class="stage-tab current" data-stage="1" onclick="goToStage(1)"><strong>1. Безпека</strong>3 хв</button>
+      <button class="stage-tab" data-stage="2" onclick="goToStage(2)"><strong>2. Конспект</strong>7 хв</button>
+      <button class="stage-tab" data-stage="3" onclick="goToStage(3)"><strong>3. Дослід № 4</strong>15 хв</button>
+      <button class="stage-tab" data-stage="4" onclick="goToStage(4)"><strong>4. Вправи</strong>8 хв</button>
+      <button class="stage-tab" data-stage="5" onclick="goToStage(5)"><strong>5. Тест</strong>10 хв</button>
+      <button class="stage-tab" data-stage="6" onclick="goToStage(6)"><strong>6. Протокол</strong>2 хв</button>
+    </nav>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    </div>
+
+    <!-- ЕТАП 1: МЕТА ТА ІНСТРУКТАЖ З БЕЗПЕКИ -->
+    <section class="section-card" id="stage-1">
+      <div class="section-header">
+        <h2>Етап 1. Мета та інструктаж із безпеки</h2>
+        <span class="time-badge">⏱ Рекомендовано: 3 хв</span>
+      </div>
+
+      <p><strong>Мета дослідження:</strong> навчитися визначати та описувати фізичні властивості різних речовин (агрегатний стан, колір, блиск, розчинність у воді, густину відносно води, намагнічування, електропровідність) та порівнювати їх.</p>
+
+      <h3 style="color: var(--primary); margin: 16px 0 8px;">Чек-лист правил безпеки в хімічній лабораторії</h3>
+      <p style="font-size: 0.92rem; color: var(--muted);">Позначте кожне правило, щоб отримати допуск до виконання дослідження:</p>
+
+      <div class="safety-list" id="safetyList">
+        <label class="safety-item" onclick="updateSafety()">
+          <input type="checkbox" class="safety-cb">
+          <span><strong>Не куштувати речовини!</strong> У хімічній лабораторії категорично заборонено пробувати будь-які речовини на смак.</span>
+        </label>
+        <label class="safety-item" onclick="updateSafety()">
+          <input type="checkbox" class="safety-cb">
+          <span><strong>Обережно визначати запах!</strong> Не нахиляйтеся над отвором посудини — спрямовуйте повітря рухом долоні до себе.</span>
+        </label>
+        <label class="safety-item" onclick="updateSafety()">
+          <input type="checkbox" class="safety-cb">
+          <span><strong>Обережність зі склом і водою!</strong> Працюйте охайно, не розливайте воду поблизу електроприладів та обережно поводьтеся з пробірками.</span>
+        </label>
+        <label class="safety-item" onclick="updateSafety()">
+          <input type="checkbox" class="safety-cb">
+          <span><strong>Чистота робочого місця!</strong> Після завершення досліджень приведіть робоче місце в порядок і вимийте руки.</span>
+        </label>
+      </div>
+
+      <div class="section-footer">
+        <span id="safetyStatus" style="color: var(--warning); font-weight: 600;">Підтвердіть усі 4 правила безпеки для переходу далі.</span>
+        <button class="btn-primary" id="safetyNextBtn" disabled onclick="goToStage(2)">Далі: Теоретичний конспект →</button>
+      </div>
+    </section>
+
+    <!-- ЕТАП 2: ТЕОРЕТИЧНИЙ КОНСПЕКТ -->
+    <section class="section-card" id="stage-2">
+      <div class="section-header">
+        <h2>Етап 2. Теоретичний конспект і пояснення</h2>
+        <span class="time-badge">⏱ Рекомендовано: 7 хв</span>
+      </div>
+
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3>👁 Огляд (агрегатний стан, колір, блиск)</h3>
+          <p>За допомогою зору або лупи визначають стан (твердий, рідкий, газуватий), колір, наявність металічного блиску та форму частинок (кристали, порошок, ошурки).</p>
+        </div>
+        <div class="theory-card accent">
+          <h3>💧 Розчинність та густина відносно води</h3>
+          <p>Якщо речовина зникає у воді — вона <strong>розчинна</strong> (сіль, цукор). Якщо не розчиняється, можна порівняти густину: речовина <strong>тоне</strong> (важча за воду) або <strong>спливає</strong> (легша за воду, як олія).</p>
+        </div>
+        <div class="theory-card">
+          <h3>🧲 Намагнічування</h3>
+          <p>Піднесення магніту показує, чи притягується речовина. Серед поширених металів магнітом добре притягується <strong>залізо</strong> (а от алюміній і мідь — ні).</p>
+        </div>
+        <div class="theory-card accent">
+          <h3>💡 Електропровідність</h3>
+          <p>Якщо речовина замикає електричне коло і лампочка світиться — вона <strong>проводить електричний струм</strong> (метали). Неметали (сірка, цукор, олія) струм не проводять.</p>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToStage(1)">← Назад</button>
+        <button class="btn-primary" onclick="goToStage(3)">Далі: Віртуальне дослідження № 4 →</button>
+      </div>
+    </section>
+
+    <!-- ЕТАП 3: ВІРТУАЛЬНЕ ДОСЛІДЖЕННЯ № 4 -->
+    <section class="section-card" id="stage-3">
+      <div class="section-header">
+        <h2>Етап 3. Інтерактивний симулятор «Віртуальне дослідження № 4»</h2>
+        <span class="time-badge">⏱ Рекомендовано: 15 хв</span>
+      </div>
+
+      <div class="lab-layout">
+        <div class="lab-panel">
+          <h3 style="color: var(--primary); margin-bottom: 6px;">1. Обери зразок речовини (6 шт.)</h3>
+          <div class="substance-list" id="substanceList"></div>
+        </div>
+
+        <div class="lab-panel">
+          <h3 style="color: var(--primary); margin-bottom: 8px;">2. Застосуй інструмент</h3>
+          <div class="lab-stage">
+            <div class="sample-visual" id="sampleVisual">🔩</div>
+            <div class="sample-name" id="sampleName">Залізні ошурки</div>
+            <div class="lab-result-msg" id="labResultMsg">Обери прилад нижче, щоб дослідити фізичні властивості зразка.</div>
+          </div>
+          <div class="tool-buttons">
+            <button class="btn-primary" onclick="runLabTest('look')">🔍 Оглянути в лупу</button>
+            <button class="btn-primary" onclick="runLabTest('magnet')">🧲 Магніт</button>
+            <button class="btn-primary" onclick="runLabTest('water')">💧 У воду</button>
+            <button class="btn-accent" onclick="runLabTest('electric')">💡 Лампочка</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: var(--primary);">Таблиця спостережень (заповнюється автоматично)</h3>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Речовина</th>
+              <th>Зовнішній вигляд (лупа)</th>
+              <th>Магніт</th>
+              <th>Вода (розчинність / густина)</th>
+              <th>Електропровідність</th>
+            </tr>
+          </thead>
+          <tbody id="labTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="form-group" style="margin-top: 16px;">
+        <label for="conclusionInput">Висновок за результатами дослідження (запиши своїми словами):</label>
+        <textarea id="conclusionInput" rows="3" placeholder="Наприклад: Речовини різняться за кольором, розчинністю, густиною відносно води, здатністю намагнічуватися та проводити струм..."></textarea>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToStage(2)">← Назад</button>
+        <button class="btn-primary" onclick="goToStage(4)">Далі: Тренувальні вправи →</button>
+      </div>
+    </section>
+
+    <!-- ЕТАП 4: ТРЕНУВАЛЬНІ ВПРАВИ -->
+    <section class="section-card no-copy" id="stage-4">
+      <div class="section-header">
+        <h2>Етап 4. Тренувальні вправи</h2>
+        <span class="time-badge">⏱ Рекомендовано: 8 хв</span>
+      </div>
+
+      <div class="exercise-block">
+        <h3>А) «Яким приладом або способом визначити?»</h3>
+        <div class="match-row">
+          <div>1. Розчинність у воді</div>
+          <select id="exA1">
+            <option value="">— обери спосіб —</option>
+            <option value="water">Змішати з водою у склянці</option>
+            <option value="magnet">Піднести магніт</option>
+            <option value="thermo">Виміряти термометром при нагріванні</option>
+            <option value="bulb">Підключити в коло з лампочкою</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div>2. Намагнічування</div>
+          <select id="exA2">
+            <option value="">— обери спосіб —</option>
+            <option value="water">Змішати з водою у склянці</option>
+            <option value="magnet">Піднести магніт</option>
+            <option value="thermo">Виміряти термометром при нагріванні</option>
+            <option value="bulb">Підключити в коло з лампочкою</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div>3. Температура кипіння</div>
+          <select id="exA3">
+            <option value="">— обери спосіб —</option>
+            <option value="water">Змішати з водою у склянці</option>
+            <option value="magnet">Піднести магніт</option>
+            <option value="thermo">Виміряти термометром при нагріванні</option>
+            <option value="bulb">Підключити в коло з лампочкою</option>
+          </select>
+        </div>
+        <div class="match-row">
+          <div>4. Електропровідність</div>
+          <select id="exA4">
+            <option value="">— обери спосіб —</option>
+            <option value="water">Змішати з водою у склянці</option>
+            <option value="magnet">Піднести магніт</option>
+            <option value="thermo">Виміряти термометром при нагріванні</option>
+            <option value="bulb">Підключити в коло з лампочкою</option>
+          </select>
+        </div>
+        <button class="btn-outline" onclick="checkExA()" style="margin-top: 6px;">Перевірити</button>
+        <div class="feedback" id="exAFeedback"></div>
+      </div>
+
+      <div class="exercise-block">
+        <h3>Б) Гра «Правда чи міф про властивості»</h3>
+        <p>1. «Усі метали притягуються магнітом»</p>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="checkMyth(1, false)">Правда</button>
+          <button class="btn-outline" onclick="checkMyth(1, true)">Міф (не всі!)</button>
+        </div>
+        <div class="feedback" id="mythFb1"></div>
+
+        <p style="margin-top: 10px;">2. «Рослинна олія легша за воду, тому спливає на її поверхню»</p>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="checkMyth(2, true)">Правда</button>
+          <button class="btn-outline" onclick="checkMyth(2, false)">Міф</button>
+        </div>
+        <div class="feedback" id="mythFb2"></div>
+
+        <p style="margin-top: 10px;">3. «Кухонна сіль у воді утворює однорідну суміш (розчин)»</p>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="checkMyth(3, true)">Правда</button>
+          <button class="btn-outline" onclick="checkMyth(3, false)">Міф</button>
+        </div>
+        <div class="feedback" id="mythFb3"></div>
+      </div>
+
+      <div class="exercise-block">
+        <h3>В) Мінікейс «Розпізнай зразок у пробірці без етикетки»</h3>
+        <p>Результати 3 віртуальних тестів: <strong>1) сріблястий дріт із блиском; 2) не притягується магнітом; 3) проводить електричний струм.</strong> Що в пробірці?</p>
+        <div class="btn-row">
+          <button class="btn-outline" onclick="checkMystery('iron')">Залізні ошурки</button>
+          <button class="btn-outline" onclick="checkMystery('alu')">Алюмінієвий дріт</button>
+          <button class="btn-outline" onclick="checkMystery('sulfur')">Сірка</button>
+          <button class="btn-outline" onclick="checkMystery('sugar')">Цукор</button>
+        </div>
+        <div class="feedback" id="mysteryFb"></div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToStage(3)">← Назад</button>
+        <button class="btn-primary" onclick="goToStage(5)">Далі: Фінальний тест →</button>
+      </div>
+    </section>
+
+    <!-- ЕТАП 5: ФІНАЛЬНЕ ТЕСТУВАННЯ -->
+    <section class="section-card no-copy" id="stage-5">
+      <div class="section-header">
+        <h2>Етап 5. Фінальне тестування</h2>
+        <span class="time-badge">⏱ На тест: 10 хв</span>
+      </div>
+
+      <div class="test-header-bar">
+        <div><strong>Режим контролю:</strong> копіювання заблоковано, перемикання вкладок фіксується у звіті.</div>
+        <div class="timer-pill" id="testTimer">10:00</div>
+      </div>
+
+      <div id="testContainer"></div>
+
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToStage(4)">← Назад</button>
+        <button class="btn-accent" id="submitTestBtn" onclick="submitTest()">✅ Завершити тест і дізнатися бал</button>
+      </div>
+    </section>
+
+    <!-- ЕТАП 6: РЕФЛЕКСІЯ ТА ПРОТОКОЛ -->
+    <section class="section-card" id="stage-6">
+      <div class="section-header">
+        <h2>Етап 6. Рефлексія та протокол дослідження</h2>
+        <span class="time-badge">⏱ Рекомендовано: 2 хв</span>
+      </div>
+
+      <div class="no-print">
+        <p style="text-align: center; font-weight: 600; color: var(--primary);">
+          Наскільки впевнено ти визначаєш фізичні властивості речовин?
+        </p>
+        <div class="traffic-light">
+          <button class="light-btn green" onclick="selectReflection('🟢 Впевнено визначаю та порівнюю фізичні властивості речовин', this)">
+            <span style="font-size: 1.9rem;">🟢</span><strong>Впевнено</strong>
+          </button>
+          <button class="light-btn yellow" onclick="selectReflection('🟡 Потрібно ще трохи практики з окремими властивостями', this)">
+            <span style="font-size: 1.9rem;">🟡</span><strong>Є запитання</strong>
+          </button>
+          <button class="light-btn red" onclick="selectReflection('🔴 Було складно, потрібне пояснення вчителя', this)">
+            <span style="font-size: 1.9rem;">🔴</span><strong>Складно</strong>
+          </button>
+        </div>
+      </div>
+
+      <div class="report-box">
+        <div style="text-align: center;">
+          <h3 style="color: var(--primary); font-size: 1.35rem;">Протокол навчального дослідження № 4</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Хімія, 7 клас (О. В. Григорович) — «Визначення фізичних властивостей речовин»</p>
+          <div class="grade-circle" id="reportGrade">—</div>
+          <div style="font-weight: 700; color: var(--primary);">Оцінка за 12-бальною шкалою</div>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-stat"><span>Учень / Учениця</span><strong id="reportName">—</strong></div>
+          <div class="report-stat"><span>Клас</span><strong id="reportClass">—</strong></div>
+          <div class="report-stat"><span>Дата</span><strong id="reportDate">—</strong></div>
+          <div class="report-stat"><span>Витрачений час</span><strong id="reportTime">—</strong></div>
+          <div class="report-stat"><span>Бал за тест</span><strong id="reportRawScore">—</strong></div>
+          <div class="report-stat"><span>Порушень (перемикань вкладок)</span><strong id="reportViolations">0</strong></div>
+        </div>
+
+        <h4 style="color: var(--primary); margin-top: 12px;">Зведена таблиця спостережень:</h4>
+        <div id="reportTableWrap" style="overflow-x: auto;"></div>
+
+        <div class="report-stat" style="margin-top: 10px;">
+          <span>Висновок учня</span>
+          <strong id="reportConclusion" style="font-size: 0.95rem; font-weight: 500;">Не заповнено</strong>
+        </div>
+
+        <div class="report-stat" style="margin-top: 8px;">
+          <span>Рефлексія</span>
+          <strong id="reportReflection" style="font-size: 0.95rem;">Не обрано</strong>
+        </div>
+
+        <div style="text-align: center; margin-top: 18px;" class="no-print">
+          <button class="btn-primary" onclick="window.print()">🖨️ Роздрукувати / Зберегти протокол (PDF)</button>
+        </div>
+      </div>
+
+      <div class="section-footer">
+        <button class="btn-outline" onclick="goToStage(5)">← Повернутися до тесту</button>
+        <span style="color: var(--muted); font-size: 0.88rem;">Дослідження завершено.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="warningModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">⚠️ Увага!</h3>
+      <p id="modalText" style="margin-bottom: 16px;"></p>
+      <button class="btn-danger" onclick="closeModal()">Зрозуміло, повернутися</button>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      studentName: "", studentClass: "", started: false, currentStage: 1,
+      lessonSecondsLeft: 45 * 60, lessonElapsedSeconds: 0, testSecondsLeft: 10 * 60,
+      testStarted: false, testSubmitted: false, paused: false, violations: 0,
+      lessonInterval: null, testInterval: null, rawScore: 0, grade12: 0
+    };
+
+    function validateStartForm() {
+      const n = document.getElementById("studentName").value.trim();
+      const c = document.getElementById("studentClass").value.trim();
+      document.getElementById("startBtn").disabled = !(n.length >= 2 && c.length >= 2);
+    }
+
+    function startLesson() {
+      state.studentName = document.getElementById("studentName").value.trim();
+      state.studentClass = document.getElementById("studentClass").value.trim();
+      state.started = true;
+
+      document.getElementById("displayStudentName").textContent = state.studentName;
+      document.getElementById("displayStudentClass").textContent = state.studentClass;
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("topbar").classList.add("active");
+      document.getElementById("stageNav").classList.add("active");
+      document.getElementById("progressWrap").classList.add("active");
+      document.getElementById("stage-1").classList.add("active");
+
+      startLessonTimer();
+      initLab();
+      initTest();
+      updateReport();
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function startLessonTimer() {
+      state.lessonInterval = setInterval(() => {
+        if (state.paused) return;
+        state.lessonElapsedSeconds++;
+        if (state.lessonSecondsLeft > 0) {
+          state.lessonSecondsLeft--;
+          const p = document.getElementById("lessonTimer");
+          p.textContent = formatTime(state.lessonSecondsLeft);
+          if (state.lessonSecondsLeft <= 300) p.classList.add("low");
+        } else {
+          clearInterval(state.lessonInterval);
+          if (!state.testSubmitted) submitTest(true);
+          goToStage(6);
+        }
+      }, 1000);
+    }
+
+    function startTestTimer() {
+      if (state.testStarted || state.testSubmitted) return;
+      state.testStarted = true;
+      state.testInterval = setInterval(() => {
+        if (state.paused || state.testSubmitted) return;
+        if (state.testSecondsLeft > 0) {
+          state.testSecondsLeft--;
+          const p = document.getElementById("testTimer");
+          p.textContent = formatTime(state.testSecondsLeft);
+          if (state.testSecondsLeft <= 60) p.classList.add("low");
+        } else {
+          clearInterval(state.testInterval);
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function togglePause() {
+      state.paused = !state.paused;
+      document.getElementById("pauseBtn").textContent = state.paused ? "▶ Продовжити" : "⏸ Пауза";
+    }
+
+    function isSafetyDone() {
+      return [...document.querySelectorAll(".safety-cb")].every(cb => cb.checked);
+    }
+
+    function updateSafety() {
+      document.querySelectorAll(".safety-item").forEach(item => {
+        item.classList.toggle("checked", item.querySelector("input").checked);
+      });
+      const done = isSafetyDone();
+      document.getElementById("safetyNextBtn").disabled = !done;
+      const st = document.getElementById("safetyStatus");
+      st.textContent = done ? "✅ Інструктаж пройдено! Можна починати." : "Підтвердіть усі 4 правила безпеки для переходу далі.";
+      st.style.color = done ? "var(--accent)" : "var(--warning)";
+    }
+
+    function goToStage(num) {
+      if (num > 1 && !isSafetyDone()) {
+        showModal("🦺 Спочатку пройдіть інструктаж!", "Будь ласка, ознайомтеся та позначте всі 4 правила безпеки на етапі 1.");
+        return;
+      }
+      state.currentStage = num;
+      document.querySelectorAll(".section-card").forEach(el => el.classList.remove("active"));
+      document.getElementById(`stage-${num}`).classList.add("active");
+      document.querySelectorAll(".stage-tab").forEach(tab => {
+        const s = Number(tab.dataset.stage);
+        tab.classList.toggle("current", s === num);
+        if (s < num) tab.classList.add("done");
+      });
+      document.getElementById("progressFill").style.width = `${(num / 6) * 100}%`;
+      if (num === 5) startTestTimer();
+      if (num === 6) updateReport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function finishLessonEarly() {
+      if (!state.testSubmitted) submitTest(false);
+      goToStage(6);
+    }
+
+    document.addEventListener("contextmenu", e => {
+      if (state.started && (state.currentStage === 4 || state.currentStage === 5)) e.preventDefault();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!state.started || state.paused || state.testSubmitted) return;
+      if (document.hidden && (state.currentStage === 4 || state.currentStage === 5)) {
+        state.violations++;
+        document.getElementById("violationCount").textContent = state.violations;
+        updateReport();
+        showModal("⚠️ Зафіксовано перемикання вкладки!", `Під час практичних вправ і тесту заборонено покидати сторінку. Кількість порушень: ${state.violations}.`);
+      }
+    });
+
+    function showModal(title, text) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("warningModal").classList.add("active");
+    }
+    function closeModal() { document.getElementById("warningModal").classList.remove("active"); }
+
+    // ====== ЛАБОРАТОРІЯ (6 ЗРАЗКІВ) ======
+    const substances = {
+      iron: { name: "Залізні ошурки", icon: "🔩", look: "Тверді, темно-сірі, з блиском", magnet: "Притягуються", water: "Нерозчинні, тонуть", electric: "Проводять" },
+      salt: { name: "Кухонна сіль", icon: "🧂", look: "Тверда, білі кристали", magnet: "Не притягується", water: "Добре розчинна", electric: "Суха — ні (розчин — так)" },
+      sugar: { name: "Цукор", icon: "🧊", look: "Твердий, білі кристали", magnet: "Не притягується", water: "Добре розчинний", electric: "Не проводить" },
+      oil: { name: "Рослинна олія", icon: "🫗", look: "Рідина, жовтувата, прозора", magnet: "Не притягується", water: "Нерозчинна, спливає", electric: "Не проводить" },
+      alu: { name: "Алюмінієвий дріт", icon: "〰️", look: "Твердий, сріблястий, пластичний", magnet: "Не притягується", water: "Нерозчинний, тоне", electric: "Проводить" },
+      sulfur: { name: "Сірка", icon: "🟡", look: "Твердий жовтий порошок", magnet: "Не притягується", water: "Нерозчинна", electric: "Не проводить" }
+    };
+    let currentSubKey = "iron";
+    const labLog = {};
+
+    function initLab() {
+      document.getElementById("substanceList").innerHTML = Object.entries(substances).map(([k, s]) => `
+        <button class="sub-btn ${k === currentSubKey ? 'active' : ''}" id="subbtn-${k}" onclick="selectSubstance('${k}')">
+          <span>${s.icon}</span> ${s.name}
+        </button>
+      `).join("");
+      Object.keys(substances).forEach(k => labLog[k] = { look: "—", magnet: "—", water: "—", electric: "—" });
+      renderLabTable();
+    }
+
+    function selectSubstance(key) {
+      currentSubKey = key;
+      document.querySelectorAll(".sub-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`subbtn-${key}`).classList.add("active");
+      const s = substances[key];
+      document.getElementById("sampleVisual").textContent = s.icon;
+      document.getElementById("sampleName").textContent = s.name;
+      document.getElementById("labResultMsg").textContent = `Обрано: ${s.name}. Натисни кнопку приладу для досліду.`;
+    }
+
+    function runLabTest(tool) {
+      const s = substances[currentSubKey];
+      const v = document.getElementById("sampleVisual");
+      v.style.transform = "scale(1.18)";
+      setTimeout(() => v.style.transform = "scale(1)", 220);
+      labLog[currentSubKey][tool] = s[tool];
+      const labels = { look: "🔍 Лупа", magnet: "🧲 Магніт", water: "💧 Вода", electric: "💡 Лампочка" };
+      document.getElementById("labResultMsg").innerHTML = `<strong>${labels[tool]}:</strong> ${s.name} — <em>${s[tool]}</em>.`;
+      renderLabTable();
+    }
+
+    function buildTableHTML() {
+      return `<table><thead><tr><th>Речовина</th><th>Зовнішній вигляд</th><th>Магніт</th><th>Вода</th><th>Струм</th></tr></thead><tbody>` +
+        Object.entries(substances).map(([k, s]) => `<tr><td style="text-align:left;"><strong>${s.icon} ${s.name}</strong></td><td>${labLog[k].look}</td><td>${labLog[k].magnet}</td><td>${labLog[k].water}</td><td>${labLog[k].electric}</td></tr>`).join("") +
+        `</tbody></table>`;
+    }
+
+    function renderLabTable() {
+      document.getElementById("labTableBody").innerHTML = Object.entries(substances).map(([k, s]) => `
+        <tr><td style="text-align:left;"><strong>${s.icon} ${s.name}</strong></td><td>${labLog[k].look}</td><td>${labLog[k].magnet}</td><td>${labLog[k].water}</td><td>${labLog[k].electric}</td></tr>
+      `).join("");
+    }
+
+    // ====== ВПРАВИ ======
+    function checkExA() {
+      const ok = document.getElementById("exA1").value === "water" &&
+                 document.getElementById("exA2").value === "magnet" &&
+                 document.getElementById("exA3").value === "thermo" &&
+                 document.getElementById("exA4").value === "bulb";
+      const fb = document.getElementById("exAFeedback");
+      fb.className = `feedback ${ok ? "ok" : "err"}`;
+      fb.textContent = ok ? "Чудово! Усі способи підібрано правильно." : "Є неточності. Перевір відповідність властивостей і приладів.";
+    }
+
+    function checkMyth(n, isCorrect) {
+      const fb = document.getElementById(`mythFb${n}`);
+      fb.className = `feedback ${isCorrect ? "ok" : "err"}`;
+      fb.textContent = isCorrect ? "Правильно! Молодець." : "Помилка! Подумай ще раз.";
+    }
+
+    function checkMystery(choice) {
+      const fb = document.getElementById("mysteryFb");
+      const ok = choice === "alu";
+      fb.className = `feedback ${ok ? "ok" : "err"}`;
+      fb.textContent = ok ? "Правильно! Це алюмінієвий дріт — метал, який проводить струм, але не притягується магнітом." : "Не зовсім. Зверни увагу, що зразок НЕ притягується магнітом, але проводить струм.";
+    }
+
+    // ====== ТЕСТ ======
+    const testQuestions = [
+      { id: 1, type: "mcq", q: "Яка речовина з дослідження притягується магнітом?", options: ["залізні ошурки", "алюмінієвий дріт", "сірка", "кухонна сіль"], answer: "залізні ошурки" },
+      { id: 2, type: "mcq", q: "Чому рослинна олія спливає на поверхню води?", options: ["її густина менша за густину води", "вона розчиняється у воді", "вона проводить струм", "вона тверда"], answer: "її густина менша за густину води" },
+      { id: 3, type: "mcq", q: "Яку властивість перевіряють за допомогою лампочки та джерела струму?", options: ["електропровідність", "розчинність", "колір", "намагнічування"], answer: "електропровідність" },
+      { id: 4, type: "tf", q: "Правда чи хибність: Невідомі речовини в лабораторії можна обережно куштувати.", answer: "Хибність" },
+      { id: 5, type: "tf", q: "Правда чи хибність: Алюміній проводить електричний струм, але не притягується магнітом.", answer: "Правда" },
+      { id: 6, type: "tf", q: "Правда чи хибність: Сірка добре розчиняється у воді.", answer: "Хибність" },
+      { id: 7, type: "mcq", q: "Який колір має сірка?", options: ["жовтий", "темно-сірий", "білий", "червоний"], answer: "жовтий" },
+      { id: 8, type: "mcq", q: "Як правильно визначати запах речовини в лабораторії?", options: ["спрямувати повітря рухом руки до себе", "нахилитися впритул до посудини", "глубоко вдихнути над пробіркою", "покуштувати"], answer: "спрямувати повітря рухом руки до себе" },
+      { id: 9, type: "mcq", q: "Які дві речовини з дослідження добре розчиняються у воді?", options: ["сіль і цукор", "залізо і сірка", "олія і алюміній", "сірка і цукор"], answer: "сіль і цукор" },
+      {
+        id: 10, type: "match", q: "Установіть відповідність між речовиною та її властивістю:",
+        pairs: [
+          { left: "Рослинна олія", right: "рідка, легша за воду" },
+          { left: "Залізні ошурки", right: "притягуються магнітом" },
+          { left: "Цукор", right: "білі кристали, розчинний" }
+        ]
+      }
+    ];
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function initTest() {
+      const rightOpts = shuffle(["рідка, легша за воду", "притягуються магнітом", "білі кристали, розчинний"]);
+      document.getElementById("testContainer").innerHTML = testQuestions.map((item, idx) => {
+        if (item.type === "mcq") {
+          return `<div class="q-card"><div class="q-title">${idx + 1}. ${item.q}</div>` +
+            shuffle(item.options).map(o => `<label class="opt-label"><input type="radio" name="q${item.id}" value="${o}"><span>${o}</span></label>`).join("") +
+            `<div class="q-review" id="qrev-${item.id}" style="display:none;"></div></div>`;
+        } else if (item.type === "tf") {
+          return `<div class="q-card"><div class="q-title">${idx + 1}. ${item.q}</div>
+            <label class="opt-label"><input type="radio" name="q${item.id}" value="Правда"><span>Правда</span></label>
+            <label class="opt-label"><input type="radio" name="q${item.id}" value="Хибність"><span>Хибність</span></label>
+            <div class="q-review" id="qrev-${item.id}" style="display:none;"></div></div>`;
+        } else {
+          return `<div class="q-card"><div class="q-title">${idx + 1}. ${item.q}</div>` +
+            item.pairs.map((p, pi) => `<div class="match-row"><strong>${p.left}</strong><select id="match-${item.id}-${pi}"><option value="">— обери —</option>${rightOpts.map(ro => `<option value="${ro}">${ro}</option>`).join("")}</select></div>`).join("") +
+            `<div class="q-review" id="qrev-${item.id}" style="display:none;"></div></div>`;
+        }
+      }).join("");
+    }
+
+    function submitTest(isAuto = false) {
+      if (state.testSubmitted) return;
+      state.testSubmitted = true;
+      clearInterval(state.testInterval);
+      let score = 0;
+
+      testQuestions.forEach(item => {
+        const rev = document.getElementById(`qrev-${item.id}`);
+        rev.style.display = "block";
+        if (item.type === "mcq" || item.type === "tf") {
+          const ch = document.querySelector(`input[name="q${item.id}"]:checked`);
+          if (ch && ch.value === item.answer) {
+            score++; rev.className = "q-review correct"; rev.textContent = "✓ Правильно!";
+          } else {
+            rev.className = "q-review wrong"; rev.textContent = `✗ Помилка. Правильна відповідь: ${item.answer}`;
+          }
+        } else {
+          let allOk = true;
+          item.pairs.forEach((p, pi) => { if (document.getElementById(`match-${item.id}-${pi}`).value !== p.right) allOk = false; });
+          if (allOk) { score++; rev.className = "q-review correct"; rev.textContent = "✓ Правильно!"; }
+          else { rev.className = "q-review wrong"; rev.textContent = "✗ Є помилка у відповідності."; }
+        }
+      });
+
+      document.querySelectorAll("#testContainer input, #testContainer select").forEach(el => el.disabled = true);
+      document.getElementById("submitTestBtn").disabled = true;
+      state.rawScore = score;
+      state.grade12 = Math.max(1, Math.round((score / testQuestions.length) * 12));
+      updateReport();
+      if (isAuto) showModal("⏱ Час вийшов!", `Тест завершено автоматично. Оцінка: ${state.grade12} / 12.`);
+      goToStage(6);
+    }
+
+    function selectReflection(text, btn) {
+      document.querySelectorAll(".light-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      document.getElementById("reportReflection").textContent = text;
+    }
+
+    function updateReport() {
+      document.getElementById("reportName").textContent = state.studentName || "—";
+      document.getElementById("reportClass").textContent = state.studentClass || "—";
+      document.getElementById("reportDate").textContent = new Date().toLocaleDateString("uk-UA");
+      document.getElementById("reportTime").textContent = formatTime(state.lessonElapsedSeconds);
+      document.getElementById("reportRawScore").textContent = state.testSubmitted ? `${state.rawScore} з ${testQuestions.length}` : "Тест не здано";
+      document.getElementById("reportGrade").textContent = state.testSubmitted ? state.grade12 : "—";
+      document.getElementById("reportViolations").textContent = state.violations;
+      document.getElementById("reportTableWrap").innerHTML = buildTableHTML();
+      const concl = document.getElementById("conclusionInput").value.trim();
+      document.getElementById("reportConclusion").textContent = concl || "Не заповнено";
+    }
+  </script>
+</body>
+</html>
